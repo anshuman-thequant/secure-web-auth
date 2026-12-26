@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Web Authentication</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+    <h1>Secure Web Authentication</h1>
+    <p class="subtitle">Sign in with your password and verify your email with a one-time code.</p>
+
+    <section class="panel">
+        <h2>Create account</h2>
+        <form id="register-form">
+            <label for="register-name">Name</label>
+            <input id="register-name" required maxlength="80" autocomplete="name">
+            <label for="register-email">Email</label>
+            <input id="register-email" type="email" required autocomplete="email">
+            <label for="register-password">Password (at least 10 characters)</label>
+            <input id="register-password" type="password" minlength="10" required autocomplete="new-password">
+            <button type="submit">Register</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Sign in</h2>
+        <form id="login-form">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" required autocomplete="username">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" required autocomplete="current-password">
+            <button type="submit">Send verification code</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Verify OTP</h2>
+        <form id="otp-form">
+            <label for="otp-email">Email</label>
+            <input id="otp-email" type="email" required>
+            <label for="otp-code">Six-digit code</label>
+            <input id="otp-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+            <button type="submit">Verify and finish login</button>
+        </form>
+    </section>
+
+    <p id="message" role="status" aria-live="polite"></p>
+    <p class="note">Learning project only. Do not use this demo to protect real accounts.</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
